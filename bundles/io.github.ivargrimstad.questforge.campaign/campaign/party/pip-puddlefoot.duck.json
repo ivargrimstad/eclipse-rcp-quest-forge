@@ -1,0 +1,14 @@
+{
+  "name": "Pip Puddlefoot",
+  "portrait": "🐥",
+  "species": "Duckling",
+  "calling": "Reed Rogue",
+  "level": 2,
+  "hp": 14,
+  "maxHp": 14,
+  "initiativeBonus": 4,
+  "abilities": { "beak": 8, "waddle": 18, "down": 12, "wits": 13, "instinct": 11, "quack": 14 },
+  "traits": ["Small enough to hide in a teacup", "Sticky webbed feet", "Talks way too much"],
+  "inventory": ["Thieves' twigs", "A very sharp thorn", "Bag of shiny pebbles"],
+  "notes": "Grew up in the market. Owes Grimble three favours."
+}

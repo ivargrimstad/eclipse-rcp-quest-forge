@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (C) 2026 Ivar Grimstad and others. SPDX-License-Identifier: EPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- Next turn -->
+  <path d="M3 3 L10 8 L3 13 Z" fill="#86c06c"/>
+  <rect x="11" y="3" width="2.2" height="10" rx="0.8" fill="#86c06c"/>
+</svg>

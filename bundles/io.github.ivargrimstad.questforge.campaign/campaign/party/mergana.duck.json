@@ -1,0 +1,14 @@
+{
+  "name": "Mergana the Merganser",
+  "portrait": "🏹",
+  "species": "Merganser",
+  "calling": "Reedland Ranger",
+  "level": 2,
+  "hp": 20,
+  "maxHp": 20,
+  "initiativeBonus": 3,
+  "abilities": { "beak": 13, "waddle": 16, "down": 13, "wits": 10, "instinct": 15, "quack": 8 },
+  "traits": ["Dives deeper than any duck", "Speaks Fish (badly)", "Doesn't trust herons. Or anyone."],
+  "inventory": ["Willow bow", "Quiver of cattail arrows", "Fishbone knife"],
+  "notes": "Her family's nest was flooded when the old dam broke. She knows who did it."
+}

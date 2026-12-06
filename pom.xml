@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Copyright (C) 2026 Ivar Grimstad and others.
+
+  This program and the accompanying materials are made available under the
+  terms of the Eclipse Public License v. 2.0 which is available at
+  https://www.eclipse.org/legal/epl-2.0.
+
+  SPDX-License-Identifier: EPL-2.0
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>io.github.ivargrimstad.questforge</groupId>
+  <artifactId>quest-forge-parent</artifactId>
+  <version>0.1.2-SNAPSHOT</version>
+  <packaging>pom</packaging>
+
+  <name>Quest Forge</name>
+  <description>A game master's workbench for duck-themed tabletop role-playing games, built on Eclipse RCP</description>
+
+  <licenses>
+    <license>
+      <name>EPL-2.0</name>
+      <url>https://www.eclipse.org/legal/epl-2.0/</url>
+    </license>
+  </licenses>
+
+  <properties>
+    <tycho.version>5.0.4</tycho.version>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <modules>
+    <module>bundles/io.github.ivargrimstad.questforge.core</module>
+    <module>bundles/io.github.ivargrimstad.questforge.campaign</module>
+    <module>bundles/io.github.ivargrimstad.questforge.ui</module>
+    <module>bundles/io.github.ivargrimstad.questforge.npc</module>
+    <module>tests/io.github.ivargrimstad.questforge.core.tests</module>
+    <module>tests/io.github.ivargrimstad.questforge.npc.tests</module>
+    <module>features/io.github.ivargrimstad.questforge.feature</module>
+    <module>products/io.github.ivargrimstad.questforge.product</module>
+  </modules>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.eclipse.tycho</groupId>
+        <artifactId>tycho-maven-plugin</artifactId>
+        <version>${tycho.version}</version>
+        <extensions>true</extensions>
+      </plugin>
+      <plugin>
+        <groupId>org.eclipse.tycho</groupId>
+        <artifactId>target-platform-configuration</artifactId>
+        <version>${tycho.version}</version>
+        <configuration>
+          <target>
+            <file>${maven.multiModuleProjectDirectory}/releng/questforge.target</file>
+          </target>
+          <environments>
+            <environment>
+              <os>macosx</os>
+              <ws>cocoa</ws>
+              <arch>aarch64</arch>
+            </environment>
+            <environment>
+              <os>macosx</os>
+              <ws>cocoa</ws>
+              <arch>x86_64</arch>
+            </environment>
+            <environment>
+              <os>linux</os>
+              <ws>gtk</ws>
+              <arch>x86_64</arch>
+            </environment>
+            <environment>
+              <os>linux</os>
+              <ws>gtk</ws>
+              <arch>aarch64</arch>
+            </environment>
+            <environment>
+              <os>win32</os>
+              <ws>win32</ws>
+              <arch>x86_64</arch>
+            </environment>
+          </environments>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <!-- mvn verify -Plocal builds the product for the current platform only, which is much faster -->
+    <profile>
+      <id>local</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.eclipse.tycho</groupId>
+            <artifactId>target-platform-configuration</artifactId>
+            <version>${tycho.version}</version>
+            <configuration>
+              <environments combine.self="override">
+                <environment>
+                  <os>${local.os}</os>
+                  <ws>${local.ws}</ws>
+                  <arch>${local.arch}</arch>
+                </environment>
+              </environments>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+    <!-- The platform properties used by the "local" profile -->
+    <profile>
+      <id>mac-aarch64</id>
+      <activation><os><family>mac</family><arch>aarch64</arch></os></activation>
+      <properties><local.os>macosx</local.os><local.ws>cocoa</local.ws><local.arch>aarch64</local.arch></properties>
+    </profile>
+    <profile>
+      <id>mac-x86_64</id>
+      <activation><os><family>mac</family><arch>x86_64</arch></os></activation>
+      <properties><local.os>macosx</local.os><local.ws>cocoa</local.ws><local.arch>x86_64</local.arch></properties>
+    </profile>
+    <profile>
+      <id>linux-x86_64</id>
+      <activation><os><family>unix</family><name>linux</name><arch>amd64</arch></os></activation>
+      <properties><local.os>linux</local.os><local.ws>gtk</local.ws><local.arch>x86_64</local.arch></properties>
+    </profile>
+    <profile>
+      <id>linux-aarch64</id>
+      <activation><os><family>unix</family><name>linux</name><arch>aarch64</arch></os></activation>
+      <properties><local.os>linux</local.os><local.ws>gtk</local.ws><local.arch>aarch64</local.arch></properties>
+    </profile>
+    <profile>
+      <id>windows-x86_64</id>
+      <activation><os><family>windows</family><arch>amd64</arch></os></activation>
+      <properties><local.os>win32</local.os><local.ws>win32</local.ws><local.arch>x86_64</local.arch></properties>
+    </profile>
+  </profiles>
+</project>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (C) 2026 Ivar Grimstad and others. SPDX-License-Identifier: EPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- Curly braces -->
+  <path d="M6 2.5 C4 2.5 4.5 5 4.5 6.5 C4.5 7.5 3.5 8 2.5 8 C3.5 8 4.5 8.5 4.5 9.5 C4.5 11 4 13.5 6 13.5" fill="none" stroke="#f6c344" stroke-width="1.3"/>
+  <path d="M10 2.5 C12 2.5 11.5 5 11.5 6.5 C11.5 7.5 12.5 8 13.5 8 C12.5 8 11.5 8.5 11.5 9.5 C11.5 11 12 13.5 10 13.5" fill="none" stroke="#f6c344" stroke-width="1.3"/>
+</svg>

@@ -1,0 +1,8 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Quest Forge Sample Campaign
+Bundle-SymbolicName: io.github.ivargrimstad.questforge.campaign
+Bundle-Version: 0.1.2.qualifier
+Bundle-Vendor: Quest Forge
+Bundle-License: EPL-2.0
+Automatic-Module-Name: io.github.ivargrimstad.questforge.campaign

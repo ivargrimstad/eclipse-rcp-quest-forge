@@ -1,0 +1,165 @@
+/*******************************************************************************
+ * Copyright (C) 2026 Ivar Grimstad and others.
+ *
+ * This program and the accompanying materials are made available under the
+ * terms of the Eclipse Public License v. 2.0 which is available at
+ * https://www.eclipse.org/legal/epl-2.0.
+ *
+ * SPDX-License-Identifier: EPL-2.0
+ *******************************************************************************/
+
+/*
+ * The Quest Forge palette:
+ *   deep #0b1c21   water #10262c   shallows #16343b   reeds #1d434b
+ *   mist #9fb9b4   foam  #e6efe9   duck     #f6c344   beak  #f08a24
+ *   lily #e98ca8   moss  #86c06c   sky      #7cc4e4   danger #ff6b5b
+ */
+
+/* ---- Window, trims and part stacks ------------------------------------- */
+
+.MTrimmedWindow,
+.MTrimBar,
+.MTrimBar Composite,
+.MTrimBar ToolBar {
+	background-color: #08161a;
+	color: #e6efe9;
+}
+
+CTabFolder,
+.MPartStack CTabFolder,
+.MPartStack.active CTabFolder,
+.MPartStack CTabFolder Canvas,
+.MPartStack.active CTabFolder Canvas {
+	background-color: #0b1c21;
+	color: #9fb9b4;
+	swt-selected-tab-fill: #10262c;
+	swt-unselected-tabs-color: #0b1c21;
+	swt-selected-tab-highlight: #f6c344;
+	swt-selected-highlight-top: true;
+	swt-tab-outline: #1d434b;
+	swt-outer-keyline-color: #1d434b;
+}
+
+CTabItem,
+CTabItem:selected,
+.MPartStack.active CTabItem:selected {
+	color: #e6efe9;
+}
+
+.MPartSashContainer,
+Sash {
+	background-color: #08161a;
+}
+
+/* ---- Views: explorer, problems, console --------------------------------- */
+
+.MPart Tree,
+.MPart Table,
+.MPart List,
+.MPart Composite,
+.MPart ScrolledComposite,
+.MPart Canvas,
+.MPart Label,
+.MPart CLabel,
+.MPart Link,
+.MPart ToolBar,
+.MPart StyledText,
+.MPartStack .MPart Composite {
+	background-color: #0b1c21;
+	color: #e6efe9;
+}
+
+.MPart Text,
+.MPart Spinner,
+.MPart Combo {
+	background-color: #16343b;
+	color: #e6efe9;
+}
+
+/* Text editors keep the pond water color */
+.MPartStack.active .MPart.Editor StyledText,
+.Editor StyledText {
+	background-color: #10262c;
+	color: #e6efe9;
+}
+
+/* Eclipse Forms (duck sheets) */
+.MPart Form,
+.MPart FormHeading,
+.MPart Section,
+.MPart ScrolledForm,
+.MPart Form Composite,
+.MPart Section Composite,
+.MPart Form Label,
+.MPart Section Label,
+.MPart Form Button,
+.MPart Section Button {
+	background-color: #10262c;
+	color: #e6efe9;
+}
+
+Section {
+	swt-titlebar-color: #f6c344;
+	tb-toggle-color: #f6c344;
+	tb-toggle-hover-color: #ffd96e;
+}
+
+FormHeading {
+	color: #f6c344;
+}
+
+/* ---- Status bar: duck yellow, like the Theia app ----------------------- */
+
+#org-eclipse-ui-trim-status,
+#org-eclipse-ui-trim-status Composite,
+#org-eclipse-ui-trim-status ToolBar,
+StatusLine,
+StatusLine CLabel,
+StatusLine Label,
+StatusLine Composite {
+	background-color: #f6c344;
+	color: #2a1d00;
+}
+
+/* ---- Quest Forge widgets ------------------------------------------------ */
+
+.qf-accent { color: #f6c344; }
+.qf-beak { color: #f08a24; }
+.qf-danger { color: #ff6b5b; }
+.qf-moss { color: #86c06c; }
+.qf-muted { color: #9fb9b4; }
+.qf-row, .qf-row Composite, .qf-row Label, .qf-row Canvas { background-color: #16343b; color: #e6efe9; }
+.qf-row-active, .qf-row-active Composite, .qf-row-active Label, .qf-row-active Canvas { background-color: #1d434b; color: #e6efe9; }
+.qf-row-out Label { color: #5f827b; }
+.qf-badge { background-color: #f6c344; color: #2a1d00; }
+.qf-round { background-color: #f08a24; color: #1a1205; }
+.qf-row .qf-accent, .qf-row-active .qf-accent { color: #f6c344; }
+.qf-row .qf-beak, .qf-row-active .qf-beak { color: #f08a24; }
+
+/* ---- Editor colors ------------------------------------------------------ */
+
+IEclipsePreferences#org-eclipse-ui-editors:io-github-ivargrimstad-questforge-ui {
+	preferences:
+		'AbstractTextEditor.Color.Background.SystemDefault=false'
+		'AbstractTextEditor.Color.Background=16,38,44'
+		'AbstractTextEditor.Color.Foreground.SystemDefault=false'
+		'AbstractTextEditor.Color.Foreground=230,239,233'
+		'AbstractTextEditor.Color.SelectionBackground.SystemDefault=false'
+		'AbstractTextEditor.Color.SelectionBackground=93,82,47'
+		'AbstractTextEditor.Color.SelectionForeground.SystemDefault=false'
+		'AbstractTextEditor.Color.SelectionForeground=230,239,233'
+		'currentLineColor=22,52,59'
+		'lineNumberColor=77,112,105'
+		'errorIndicationColor=255,107,91'
+		'warningIndicationColor=240,138,36'
+		'infoIndicationColor=124,196,228'
+}
+
+IEclipsePreferences#org-eclipse-ui-workbench:io-github-ivargrimstad-questforge-ui {
+	preferences:
+		'INFORMATION_BACKGROUND=11,28,33'
+		'INFORMATION_FOREGROUND=230,239,233'
+		'org.eclipse.ui.workbench.HOVER_BACKGROUND=11,28,33'
+		'org.eclipse.ui.workbench.HOVER_FOREGROUND=230,239,233'
+		'org.eclipse.ui.workbench.ACTIVE_TAB_HIGHLIGHT=246,195,68'
+}

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<!--
+  Copyright (C) 2026 Ivar Grimstad and others.
+
+  This program and the accompanying materials are made available under the
+  terms of the Eclipse Public License v. 2.0 which is available at
+  https://www.eclipse.org/legal/epl-2.0.
+
+  SPDX-License-Identifier: EPL-2.0
+-->
+<plugin>
+
+   <extension point="org.eclipse.ui.views">
+      <view
+            category="io.github.ivargrimstad.questforge"
+            class="io.github.ivargrimstad.questforge.npc.NpcChatView"
+            icon="icons/npc-chat.svg"
+            id="io.github.ivargrimstad.questforge.npc.chat"
+            name="NPC Chat"
+            restorable="true"/>
+   </extension>
+
+   <extension point="org.eclipse.ui.commands">
+      <command
+            categoryId="io.github.ivargrimstad.questforge.commands"
+            defaultHandler="io.github.ivargrimstad.questforge.npc.NpcHandler"
+            description="Talk to the NPCs of your campaign"
+            id="io.github.ivargrimstad.questforge.npc.open"
+            name="NPC Chat"/>
+      <command
+            categoryId="io.github.ivargrimstad.questforge.commands"
+            defaultHandler="io.github.ivargrimstad.questforge.npc.NpcHandler"
+            description="Start a new conversation with the NPCs"
+            id="io.github.ivargrimstad.questforge.npc.newConversation"
+            name="New NPC Conversation"/>
+      <command
+            categoryId="io.github.ivargrimstad.questforge.commands"
+            defaultHandler="io.github.ivargrimstad.questforge.npc.NpcHandler"
+            description="Store an Anthropic API key in the secure storage"
+            id="io.github.ivargrimstad.questforge.npc.setApiKey"
+            name="Set Anthropic API Key…"/>
+   </extension>
+
+   <extension point="org.eclipse.ui.commandImages">
+      <image commandId="io.github.ivargrimstad.questforge.npc.open" icon="icons/npc-chat.svg"/>
+   </extension>
+
+   <extension point="org.eclipse.ui.bindings">
+      <key commandId="io.github.ivargrimstad.questforge.npc.open" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M3+T"/>
+   </extension>
+
+   <extension point="org.eclipse.ui.menus">
+      <menuContribution locationURI="menu:io.github.ivargrimstad.questforge.menu.quest?after=ai">
+         <command commandId="io.github.ivargrimstad.questforge.npc.open" style="push"/>
+         <command commandId="io.github.ivargrimstad.questforge.npc.newConversation" style="push"/>
+         <command commandId="io.github.ivargrimstad.questforge.npc.setApiKey" style="push"/>
+      </menuContribution>
+      <menuContribution locationURI="toolbar:io.github.ivargrimstad.questforge.toolbar?after=additions">
+         <command commandId="io.github.ivargrimstad.questforge.npc.open" style="push" tooltip="NPC Chat (Cmd/Ctrl+Alt+T)"/>
+      </menuContribution>
+   </extension>
+
+   <extension point="org.eclipse.ui.perspectiveExtensions">
+      <perspectiveExtension targetID="io.github.ivargrimstad.questforge.ui.perspective">
+         <view
+               id="io.github.ivargrimstad.questforge.npc.chat"
+               relationship="bottom"
+               relative="io.github.ivargrimstad.questforge.ui.initiative"
+               ratio="0.45"
+               visible="true"/>
+         <viewShortcut id="io.github.ivargrimstad.questforge.npc.chat"/>
+      </perspectiveExtension>
+   </extension>
+
+</plugin>

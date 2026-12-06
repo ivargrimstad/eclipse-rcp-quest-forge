@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<!--
+  Copyright (C) 2026 Ivar Grimstad and others.
+
+  This program and the accompanying materials are made available under the
+  terms of the Eclipse Public License v. 2.0 which is available at
+  https://www.eclipse.org/legal/epl-2.0.
+
+  SPDX-License-Identifier: EPL-2.0
+-->
+<plugin>
+
+   <!-- ================================================================== -->
+   <!-- Application and product branding                                    -->
+   <!-- ================================================================== -->
+
+   <extension id="application" point="org.eclipse.core.runtime.applications">
+      <application visible="true">
+         <run class="io.github.ivargrimstad.questforge.ui.app.QuestForgeApplication"/>
+      </application>
+   </extension>
+
+   <extension id="product" point="org.eclipse.core.runtime.products">
+      <product application="io.github.ivargrimstad.questforge.ui.application" name="Quest Forge">
+         <property name="appName" value="Quest Forge"/>
+         <property name="windowImages" value="icons/app/quest-forge-16.png,icons/app/quest-forge-32.png,icons/app/quest-forge-48.png,icons/app/quest-forge-64.png,icons/app/quest-forge-128.png,icons/app/quest-forge-256.png"/>
+         <property name="aboutImage" value="icons/app/quest-forge-128.png"/>
+         <property name="aboutText" value="%aboutText"/>
+         <property name="preferenceCustomization" value="plugin_customization.ini"/>
+         <property name="cssTheme" value="io.github.ivargrimstad.questforge.theme.pond"/>
+         <property name="applicationCSSResources" value="platform:/plugin/org.eclipse.ui.themes/images/"/>
+      </product>
+   </extension>
+
+   <!-- "Pond at Dusk": Eclipse's dark theme plus the Quest Forge palette -->
+   <extension point="org.eclipse.e4.ui.css.swt.theme">
+      <theme basestylesheeturi="css/pond-mac.css" id="io.github.ivargrimstad.questforge.theme.pond" isDarkTheme="true" label="Pond at Dusk (Quest Forge)" os="macosx"/>
+      <theme basestylesheeturi="css/pond-win.css" id="io.github.ivargrimstad.questforge.theme.pond" isDarkTheme="true" label="Pond at Dusk (Quest Forge)" os="win32"/>
+      <theme basestylesheeturi="css/pond-linux.css" id="io.github.ivargrimstad.questforge.theme.pond" isDarkTheme="true" label="Pond at Dusk (Quest Forge)" os="linux"/>
+   </extension>
+
+   <extension point="org.eclipse.ui.perspectives">
+      <perspective
+            class="io.github.ivargrimstad.questforge.ui.app.QuestForgePerspective"
+            icon="icons/quest.svg"
+            id="io.github.ivargrimstad.questforge.ui.perspective"
+            name="Quest Forge"/>
+   </extension>
+
+   <!-- ================================================================== -->
+   <!-- The campaign files                                                  -->
+   <!-- ================================================================== -->
+
+   <extension point="org.eclipse.core.contenttype.contentTypes">
+      <content-type
+            base-type="org.eclipse.core.runtime.text"
+            file-extensions="quest"
+            id="io.github.ivargrimstad.questforge.ui.quest"
+            name="Quest Notes"
+            priority="high"/>
+      <content-type
+            base-type="org.eclipse.core.runtime.text"
+            file-patterns="*.duck.json"
+            id="io.github.ivargrimstad.questforge.ui.duckSheet"
+            name="Duck Sheet"
+            priority="high"/>
+   </extension>
+
+   <extension point="org.eclipse.ui.editors">
+      <editor
+            class="io.github.ivargrimstad.questforge.ui.editor.QuestEditor"
+            contributorClass="org.eclipse.ui.editors.text.TextEditorActionContributor"
+            default="true"
+            extensions="quest"
+            icon="icons/quest.svg"
+            id="io.github.ivargrimstad.questforge.ui.questEditor"
+            name="Quest Editor">
+         <contentTypeBinding contentTypeId="io.github.ivargrimstad.questforge.ui.quest"/>
+      </editor>
+      <editor
+            class="io.github.ivargrimstad.questforge.ui.sheets.DuckSheetEditor"
+            contributorClass="io.github.ivargrimstad.questforge.ui.sheets.DuckSheetEditorContributor"
+            default="true"
+            icon="icons/duck.svg"
+            id="io.github.ivargrimstad.questforge.ui.duckSheetEditor"
+            name="Duck Sheet">
+         <contentTypeBinding contentTypeId="io.github.ivargrimstad.questforge.ui.duckSheet"/>
+      </editor>
+      <editor
+            class="org.eclipse.ui.editors.text.TextEditor"
+            contributorClass="org.eclipse.ui.editors.text.TextEditorActionContributor"
+            default="false"
+            extensions="json"
+            icon="icons/json.svg"
+            id="io.github.ivargrimstad.questforge.ui.jsonEditor"
+            name="JSON Text Editor">
+      </editor>
+   </extension>
+
+   <!-- Encounter validator problems, shown in the Problems view and as squiggles -->
+   <extension id="problem" name="Quest Forge Problem" point="org.eclipse.core.resources.markers">
+      <super type="org.eclipse.core.resources.problemmarker"/>
+      <super type="org.eclipse.core.resources.textmarker"/>
+      <persistent value="false"/>
+      <attribute name="code"/>
+   </extension>
+
+   <!-- ================================================================== -->
+   <!-- Views                                                               -->
+   <!-- ================================================================== -->
+
+   <extension point="org.eclipse.ui.views">
+      <category id="io.github.ivargrimstad.questforge" name="Quest Forge"/>
+      <view
+            category="io.github.ivargrimstad.questforge"
+            class="io.github.ivargrimstad.questforge.ui.initiative.InitiativeView"
+            icon="icons/initiative.svg"
+            id="io.github.ivargrimstad.questforge.ui.initiative"
+            name="Initiative"/>
+   </extension>
+
+   <!-- ================================================================== -->
+   <!-- Commands, handlers, key bindings and the Quest menu                 -->
+   <!-- ================================================================== -->
+
+   <extension point="org.eclipse.ui.commands">
+      <category id="io.github.ivargrimstad.questforge.commands" name="Quest Forge"/>
+      <command categoryId="io.github.ivargrimstad.questforge.commands" id="io.github.ivargrimstad.questforge.roll" name="Roll Dice…" description="Roll dice in standard notation, e.g. d20+3 or 3dQ"/>
+      <command categoryId="io.github.ivargrimstad.questforge.commands" id="io.github.ivargrimstad.questforge.diceLog.show" name="Show Dice Log"/>
+      <command categoryId="io.github.ivargrimstad.questforge.commands" id="io.github.ivargrimstad.questforge.initiative.show" name="Show Initiative Tracker"/>
+      <command categoryId="io.github.ivargrimstad.questforge.commands" id="io.github.ivargrimstad.questforge.initiative.addParty" name="Add Party to Initiative"/>
+      <command categoryId="io.github.ivargrimstad.questforge.commands" id="io.github.ivargrimstad.questforge.initiative.roll" name="Roll Initiative"/>
+      <command categoryId="io.github.ivargrimstad.questforge.commands" id="io.github.ivargrimstad.questforge.initiative.next" name="Next Turn"/>
+      <command categoryId="io.github.ivargrimstad.questforge.commands" id="io.github.ivargrimstad.questforge.initiative.clear" name="Clear Initiative"/>
+   </extension>
+
+   <extension point="org.eclipse.ui.handlers">
+      <handler class="io.github.ivargrimstad.questforge.ui.QuestForgeHandler" commandId="io.github.ivargrimstad.questforge.roll"/>
+      <handler class="io.github.ivargrimstad.questforge.ui.QuestForgeHandler" commandId="io.github.ivargrimstad.questforge.diceLog.show"/>
+      <handler class="io.github.ivargrimstad.questforge.ui.QuestForgeHandler" commandId="io.github.ivargrimstad.questforge.initiative.show"/>
+      <handler class="io.github.ivargrimstad.questforge.ui.QuestForgeHandler" commandId="io.github.ivargrimstad.questforge.initiative.addParty"/>
+      <handler class="io.github.ivargrimstad.questforge.ui.QuestForgeHandler" commandId="io.github.ivargrimstad.questforge.initiative.roll"/>
+      <handler class="io.github.ivargrimstad.questforge.ui.QuestForgeHandler" commandId="io.github.ivargrimstad.questforge.initiative.next"/>
+      <handler class="io.github.ivargrimstad.questforge.ui.QuestForgeHandler" commandId="io.github.ivargrimstad.questforge.initiative.clear"/>
+   </extension>
+
+   <extension point="org.eclipse.ui.bindings">
+      <key commandId="io.github.ivargrimstad.questforge.roll" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M3+R"/>
+      <key commandId="io.github.ivargrimstad.questforge.initiative.next" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M3+N"/>
+   </extension>
+
+   <extension point="org.eclipse.ui.commandImages">
+      <image commandId="io.github.ivargrimstad.questforge.roll" icon="icons/dice.svg"/>
+      <image commandId="io.github.ivargrimstad.questforge.diceLog.show" icon="icons/dice-log.svg"/>
+      <image commandId="io.github.ivargrimstad.questforge.initiative.show" icon="icons/initiative.svg"/>
+      <image commandId="io.github.ivargrimstad.questforge.initiative.next" icon="icons/next-turn.svg"/>
+   </extension>
+
+   <extension point="org.eclipse.ui.menus">
+      <menuContribution locationURI="menu:org.eclipse.ui.main.menu?after=additions">
+         <menu id="io.github.ivargrimstad.questforge.menu.quest" label="&amp;Quest">
+            <separator name="dice" visible="false"/>
+            <command commandId="io.github.ivargrimstad.questforge.roll" style="push"/>
+            <command commandId="io.github.ivargrimstad.questforge.diceLog.show" style="push"/>
+            <separator name="initiative" visible="true"/>
+            <command commandId="io.github.ivargrimstad.questforge.initiative.show" label="Initiative Tracker" style="push"/>
+            <command commandId="io.github.ivargrimstad.questforge.initiative.addParty" style="push"/>
+            <command commandId="io.github.ivargrimstad.questforge.initiative.roll" style="push"/>
+            <command commandId="io.github.ivargrimstad.questforge.initiative.next" style="push"/>
+            <command commandId="io.github.ivargrimstad.questforge.initiative.clear" style="push"/>
+            <separator name="ai" visible="true"/>
+         </menu>
+      </menuContribution>
+      <menuContribution locationURI="toolbar:org.eclipse.ui.main.toolbar?after=additions">
+         <toolbar id="io.github.ivargrimstad.questforge.toolbar">
+            <command commandId="io.github.ivargrimstad.questforge.roll" style="push" tooltip="Roll Dice (Cmd/Ctrl+Alt+R)"/>
+            <command commandId="io.github.ivargrimstad.questforge.diceLog.show" style="push" tooltip="Show Dice Log"/>
+            <command commandId="io.github.ivargrimstad.questforge.initiative.show" style="push" tooltip="Initiative Tracker"/>
+            <command commandId="io.github.ivargrimstad.questforge.initiative.next" style="push" tooltip="Next Turn (Cmd/Ctrl+Alt+N)"/>
+         </toolbar>
+      </menuContribution>
+   </extension>
+
+</plugin>

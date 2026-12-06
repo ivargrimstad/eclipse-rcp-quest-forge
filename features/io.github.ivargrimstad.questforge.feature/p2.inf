@@ -1,0 +1,33 @@
+# Copyright (C) 2026 Ivar Grimstad and others.
+# SPDX-License-Identifier: EPL-2.0
+#
+# Platform fragments that no bundle requires, so p2 would leave them out. They are requirements
+# here rather than plugins in feature.xml, so that a build for one platform does not need the others.
+requires.0.namespace = org.eclipse.equinox.p2.iu
+requires.0.name = org.eclipse.equinox.security.macosx
+requires.0.range = 0.0.0
+requires.0.filter = (osgi.os=macosx)
+requires.1.namespace = org.eclipse.equinox.p2.iu
+requires.1.name = org.eclipse.equinox.security.win32
+requires.1.range = 0.0.0
+requires.1.filter = (osgi.os=win32)
+requires.2.namespace = org.eclipse.equinox.p2.iu
+requires.2.name = org.eclipse.equinox.security.linux
+requires.2.range = 0.0.0
+requires.2.filter = (osgi.os=linux)
+requires.3.namespace = org.eclipse.equinox.p2.iu
+requires.3.name = org.eclipse.core.filesystem.macosx
+requires.3.range = 0.0.0
+requires.3.filter = (osgi.os=macosx)
+requires.4.namespace = org.eclipse.equinox.p2.iu
+requires.4.name = org.eclipse.core.filesystem.linux.x86_64
+requires.4.range = 0.0.0
+requires.4.filter = (&(osgi.os=linux)(osgi.arch=x86_64))
+requires.5.namespace = org.eclipse.equinox.p2.iu
+requires.5.name = org.eclipse.core.filesystem.linux.aarch64
+requires.5.range = 0.0.0
+requires.5.filter = (&(osgi.os=linux)(osgi.arch=aarch64))
+requires.6.namespace = org.eclipse.equinox.p2.iu
+requires.6.name = org.eclipse.ui.win32
+requires.6.range = 0.0.0
+requires.6.filter = (osgi.os=win32)

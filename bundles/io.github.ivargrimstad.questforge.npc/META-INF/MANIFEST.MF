@@ -1,0 +1,30 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Quest Forge NPC Chat
+Bundle-SymbolicName: io.github.ivargrimstad.questforge.npc;singleton:=true
+Bundle-Version: 0.1.2.qualifier
+Bundle-Vendor: Quest Forge
+Bundle-License: EPL-2.0
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Automatic-Module-Name: io.github.ivargrimstad.questforge.npc
+Bundle-ActivationPolicy: lazy
+Require-Bundle: org.eclipse.core.runtime,
+ org.eclipse.ui,
+ org.eclipse.equinox.security,
+ com.google.gson,
+ io.github.ivargrimstad.questforge.ui
+Import-Package: com.anthropic.client,
+ com.anthropic.client.okhttp,
+ com.anthropic.core,
+ com.anthropic.core.http,
+ com.anthropic.errors,
+ com.anthropic.helpers,
+ com.anthropic.models.beta,
+ com.anthropic.models.beta.messages,
+ com.anthropic.models.messages,
+ com.anthropic.services.blocking,
+ com.anthropic.services.blocking.beta,
+ com.fasterxml.jackson.core.type,
+ com.fasterxml.jackson.databind,
+ kotlin.jvm.internal.markers
+Export-Package: io.github.ivargrimstad.questforge.npc

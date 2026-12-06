@@ -1,0 +1,7 @@
+target/
+.metadata/
+bin/
+*.class
+.DS_Store
+.polyglot.*
+pom.tycho

@@ -1,0 +1,14 @@
+{
+  "name": "Professor Quackenbush",
+  "portrait": "📜",
+  "species": "Mandarin Duck",
+  "calling": "Bread Mage",
+  "level": 3,
+  "hp": 16,
+  "maxHp": 16,
+  "initiativeBonus": 1,
+  "abilities": { "beak": 8, "waddle": 12, "down": 11, "wits": 18, "instinct": 13, "quack": 10 },
+  "traits": ["Casts spells by scattering enchanted crumbs", "Absent-minded", "Corrects everyone's grammar"],
+  "inventory": ["Spellbook (waterproof, mostly)", "Pouch of enchanted crumbs", "Monocle"],
+  "notes": "Wrote the definitive history of the Royal Loaf. Suspects it is more than just bread."
+}

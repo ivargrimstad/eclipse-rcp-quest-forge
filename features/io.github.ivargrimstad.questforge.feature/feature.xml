@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Copyright (C) 2026 Ivar Grimstad and others.
+
+  This program and the accompanying materials are made available under the
+  terms of the Eclipse Public License v. 2.0 which is available at
+  https://www.eclipse.org/legal/epl-2.0.
+
+  SPDX-License-Identifier: EPL-2.0
+-->
+<feature
+      id="io.github.ivargrimstad.questforge.feature"
+      label="Quest Forge"
+      version="0.1.2.qualifier"
+      provider-name="Quest Forge">
+
+   <description url="https://github.com/ivargrimstad/theia-quest-forge">
+      A game master's workbench for duck-themed tabletop role-playing games: session notes with dice,
+      encounters and NPCs, duck sheets, an initiative tracker and an NPC chat.
+   </description>
+
+   <copyright>
+      Copyright (C) 2026 Ivar Grimstad and others.
+   </copyright>
+
+   <license url="https://www.eclipse.org/legal/epl-2.0/">
+      Eclipse Public License - v 2.0 (SPDX-License-Identifier: EPL-2.0)
+   </license>
+
+   <plugin id="io.github.ivargrimstad.questforge.core" version="0.0.0"/>
+   <plugin id="io.github.ivargrimstad.questforge.campaign" version="0.0.0"/>
+   <plugin id="io.github.ivargrimstad.questforge.ui" version="0.0.0"/>
+   <plugin id="io.github.ivargrimstad.questforge.npc" version="0.0.0"/>
+
+   <!-- The platform fragments that nothing requires directly are named in p2.inf -->
+
+</feature>

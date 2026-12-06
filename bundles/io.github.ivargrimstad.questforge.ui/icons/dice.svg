@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (C) 2026 Ivar Grimstad and others. SPDX-License-Identifier: EPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- A die showing five -->
+  <rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="#fdf6e3" stroke="#f08a24" stroke-width="1.2"/>
+  <circle cx="5" cy="5" r="1.2" fill="#10262c"/>
+  <circle cx="11" cy="5" r="1.2" fill="#10262c"/>
+  <circle cx="8" cy="8" r="1.2" fill="#f08a24"/>
+  <circle cx="5" cy="11" r="1.2" fill="#10262c"/>
+  <circle cx="11" cy="11" r="1.2" fill="#10262c"/>
+</svg>

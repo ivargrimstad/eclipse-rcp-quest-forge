@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?pde version="3.5"?>
+<!--
+  Copyright (C) 2026 Ivar Grimstad and others.
+
+  This program and the accompanying materials are made available under the
+  terms of the Eclipse Public License v. 2.0 which is available at
+  https://www.eclipse.org/legal/epl-2.0.
+
+  SPDX-License-Identifier: EPL-2.0
+-->
+<product name="Quest Forge" uid="io.github.ivargrimstad.questforge.product" id="io.github.ivargrimstad.questforge.ui.product" application="io.github.ivargrimstad.questforge.ui.application" version="0.1.2.qualifier" type="features" includeLaunchers="true">
+
+   <aboutInfo>
+      <image path="/io.github.ivargrimstad.questforge.ui/icons/app/quest-forge-128.png"/>
+      <text>
+Quest Forge
+
+A game master&apos;s workbench for duck-themed tabletop role-playing games.
+
+Copyright (C) 2026 Ivar Grimstad and others.
+SPDX-License-Identifier: EPL-2.0
+      </text>
+   </aboutInfo>
+
+   <configIni use="default">
+   </configIni>
+
+   <launcherArgs>
+      <vmArgs>-Dosgi.instance.area.default=@user.home/.quest-forge/workspace
+-Dosgi.requiredJavaVersion=21
+-Dfile.encoding=UTF-8
+-Xms128m
+-Xmx1024m
+      </vmArgs>
+      <vmArgsMac>-XstartOnFirstThread -Dorg.eclipse.swt.internal.carbon.smallFonts
+      </vmArgsMac>
+   </launcherArgs>
+
+   <windowImages i16="/io.github.ivargrimstad.questforge.ui/icons/app/quest-forge-16.png" i32="/io.github.ivargrimstad.questforge.ui/icons/app/quest-forge-32.png" i48="/io.github.ivargrimstad.questforge.ui/icons/app/quest-forge-48.png" i64="/io.github.ivargrimstad.questforge.ui/icons/app/quest-forge-64.png" i128="/io.github.ivargrimstad.questforge.ui/icons/app/quest-forge-128.png" i256="/io.github.ivargrimstad.questforge.ui/icons/app/quest-forge-256.png"/>
+
+   <launcher name="quest-forge">
+      <macosx icon="icons/quest-forge.icns"/>
+   </launcher>
+
+   <vm>
+   </vm>
+
+   <license>
+        <url>https://www.eclipse.org/legal/epl-2.0/</url>
+        <text>
+Eclipse Public License - v 2.0 (SPDX-License-Identifier: EPL-2.0)
+         </text>
+   </license>
+
+   <plugins>
+   </plugins>
+
+   <features>
+      <feature id="org.eclipse.rcp" installMode="root"/>
+      <feature id="io.github.ivargrimstad.questforge.feature" installMode="root"/>
+      <feature id="io.github.ivargrimstad.questforge.anthropic.feature" installMode="root"/>
+   </features>
+
+   <configurations>
+      <plugin id="org.apache.felix.scr" autoStart="true" startLevel="2" />
+      <plugin id="org.eclipse.core.runtime" autoStart="true" startLevel="4" />
+      <plugin id="org.eclipse.equinox.common" autoStart="true" startLevel="2" />
+      <plugin id="org.eclipse.equinox.event" autoStart="true" startLevel="2" />
+      <plugin id="org.eclipse.equinox.simpleconfigurator" autoStart="true" startLevel="1" />
+   </configurations>
+
+   <preferencesInfo>
+      <targetfile overwrite="false"/>
+   </preferencesInfo>
+
+   <cssInfo>
+   </cssInfo>
+
+</product>

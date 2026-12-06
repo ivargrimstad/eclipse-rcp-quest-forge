@@ -1,0 +1,30 @@
+{
+  "name": "Sir Waddlesworth",
+  "portrait": "🛡️",
+  "species": "Mallard",
+  "calling": "Paladin of the Pond",
+  "level": 3,
+  "hp": 28,
+  "maxHp": 28,
+  "initiativeBonus": 0,
+  "abilities": {
+    "beak": 16,
+    "waddle": 10,
+    "down": 14,
+    "wits": 9,
+    "instinct": 12,
+    "quack": 15
+  },
+  "traits": [
+    "Oath of the Still Water",
+    "Never leaves a duckling behind",
+    "Terrified of geese"
+  ],
+  "inventory": [
+    "Acorn-cap helmet",
+    "Reed lance",
+    "Shield made from a bottle cap",
+    "3 days of stale rye"
+  ],
+  "notes": "Knighted by Madame Mallard herself. Wants to prove the old oath still matters."
+}

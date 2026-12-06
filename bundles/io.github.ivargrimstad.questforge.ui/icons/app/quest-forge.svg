@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (C) 2026 Ivar Grimstad and others. SPDX-License-Identifier: EPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Quest Forge app icon: a duck on the pond at dusk, macOS icon grid (824px body, 100px margin) -->
+  <defs>
+    <linearGradient id="pond" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d434b"/>
+      <stop offset="1" stop-color="#0b1c21"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd96e"/>
+      <stop offset="1" stop-color="#f6c344"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#pond)"/>
+  <circle cx="720" cy="290" r="58" fill="#fff1c4" opacity="0.9"/>
+  <path d="M170 700 q60 -22 120 0 t120 0 t120 0 t120 0 t120 0 t110 0" stroke="#7cc4e4" stroke-width="14" fill="none" opacity="0.45" stroke-linecap="round"/>
+  <path d="M220 790 q60 -22 120 0 t120 0 t120 0 t120 0 t120 0" stroke="#7cc4e4" stroke-width="12" fill="none" opacity="0.3" stroke-linecap="round"/>
+  <ellipse cx="545" cy="625" rx="250" ry="135" fill="url(#body)"/>
+  <path d="M760 560 q100 -50 100 -150 q-75 75 -150 75 z" fill="#f6c344"/>
+  <circle cx="440" cy="420" r="150" fill="url(#body)"/>
+  <path d="M295 420 q-110 12 -125 62 q75 25 150 -12 z" fill="#f08a24"/>
+  <circle cx="405" cy="385" r="32" fill="#10262c"/>
+  <circle cx="415" cy="375" r="11" fill="#ffffff"/>
+  <path d="M500 625 q100 75 200 0" stroke="#d9a325" stroke-width="28" fill="none" stroke-linecap="round"/>
+</svg>

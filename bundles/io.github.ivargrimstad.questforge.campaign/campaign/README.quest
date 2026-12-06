@@ -1,0 +1,18 @@
+# Welcome to Quest Forge
+> A game master's workbench for duck-themed adventures, built on Eclipse RCP.
+
+## The Campaign: The Great Breadcrumb Heist
+The Royal Loaf, Millpond's sacred sourdough, has vanished from the Mill Vault on the eve of the Festival of Ripples.
+Four unlikely heroes must find it before the pond runs dry.
+
+Party: Sir Waddlesworth, Pip Puddlefoot, Professor Quackenbush and Mergana the Merganser.
+Villain: @lord-stiltwood, with help from some feathered (and furry) friends.
+
+## How to use this workbench
+- **Hover** over any dice notation, like d20+5 or 2d6, to preview a roll.
+- **Click** the 🎲 roll above a line to roll it for real. Every roll lands in the **Dice Log** console.
+- **Click** ⚔️ Start encounter above an encounter to fill the **Initiative** tracker.
+- **Open** a duck in `party/` to edit their sheet. Level them up and watch the encounter warnings change.
+- **Type** @ to mention an NPC, then talk to them in the **NPC Chat**: `Grimble, where did you get these crumbs?`
+- **Check** the Problems view: it flags deadly encounters, unknown NPCs and odd dice like d7.
+- Feeling lucky? Roll the Quack Die: 3dQ
